@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - ./manuals:/app/manuals
+      # Mount the embedding model cache so it doesn't re-download every run.
+      - hf-cache:/root/.cache/huggingface
+    stdin_open: true
+    tty: true
+    command: python chat.py
+
+  # Local LLM runtime — used when LLM_PROVIDER=ollama in .env. No API key needed.
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  hf-cache:
+  ollama-data:

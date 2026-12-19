@@ -1,0 +1,13 @@
+langchain
+langchain-anthropic
+langchain-openai
+langchain-ollama
+langchain-community
+langchain-pinecone
+langchain-huggingface
+langchain-text-splitters
+langchain-core
+pinecone
+pypdf
+sentence-transformers
+python-dotenv
